@@ -167,3 +167,14 @@ body,
 .name {
   font-size: 30px;
 }
+
+.remove {
+  background-color: darkorange;
+  height: 30px;
+  width: 80px;
+}
+
+.remove:hover {
+  background-color: aliceblue;
+  cursor: pointer;
+}

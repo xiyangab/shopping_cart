@@ -86,9 +86,27 @@ function buttonfunctions() {
             <p class="quantity">${target.name} X ${target.count}</p>
             <p class="price">Individual Price: $${target.price}</p>
             <p class="total">Total: $${t}</p>
+            <button class="remove">Remove</button>
           </div>
         `,
         );
+
+        const newItem = cart.lastElementChild;
+        const removeBtn = newItem.querySelector(".remove");
+
+        removeBtn.addEventListener("click", function (event) {
+          const row = event.currentTarget.closest(".information");
+          target.count -= 1;
+          total -= target.price;
+
+          if (target.count === 0) {
+            row.remove();
+            return;
+          }
+
+          row.querySelector(".quantity").textContent = `${target.name} X ${target.count}`;
+          row.querySelector(".total").textContent = `Total: $${target.price * target.count}`;
+        });
       }
     }),
   );
@@ -124,12 +142,3 @@ document.querySelector("form").addEventListener("submit", function (event) {
 
 //const count = document.querySelectorAll('#parent-div div').length;
 //cart length
-
-function showcart() {
-  const showcart = document.querySelector(".show-cart");
-  const cartlength = (document.querySelector(".cartamount").textContent = document.querySelectorAll(".cart-container .information").length);
-
-  showcart.insertAdjacentHTML("beforeend", `<p class="cartamount">${cartlength}</p>`);
-}
-
-showcart();

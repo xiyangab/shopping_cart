@@ -72,6 +72,7 @@ function buttonfunctions() {
       const cart = document.querySelector(".cart-container");
       total += target.price;
       console.log(total);
+
       const existingItem = [...cart.querySelectorAll(".information")].find((row) => row.dataset.name === target.name);
       let t = target.price * target.count;
 
@@ -88,26 +89,11 @@ function buttonfunctions() {
             <p class="total">Total: $${t}</p>
             <button class="remove">Remove</button>
           </div>
-        `,
+          `,
         );
-
-        const newItem = cart.lastElementChild;
-        const removeBtn = newItem.querySelector(".remove");
-
-        removeBtn.addEventListener("click", function (event) {
-          const row = event.currentTarget.closest(".information");
-          target.count -= 1;
-          total -= target.price;
-
-          if (target.count === 0) {
-            row.remove();
-            return;
-          }
-
-          row.querySelector(".quantity").textContent = `${target.name} X ${target.count}`;
-          row.querySelector(".total").textContent = `Total: $${target.price * target.count}`;
-        });
       }
+      let carttotal = document.querySelector(".total");
+      carttotal.textContent = `Total: $${total}`;
     }),
   );
 }
@@ -134,11 +120,8 @@ attachFilterListeners();
 
 document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
-  console.log("submitted form");
+  //console.log("submitted form");
   let x = document.querySelector("#coupon");
-  console.log(x.value);
+  //console.log(x.value);
   x.value = "";
 });
-
-//const count = document.querySelectorAll('#parent-div div').length;
-//cart length

@@ -119,6 +119,7 @@ body,
 }
 
 .show-cart {
+  font-size: 14px;
   flex-direction: column;
   display: flex;
   justify-content: center;
@@ -132,11 +133,6 @@ body,
   padding-bottom: 10px;
   border-radius: 10px;
   border: 2px solid black;
-}
-
-.cartimage {
-  width: 150px;
-  height: auto;
 }
 
 .cart-container {
@@ -197,4 +193,20 @@ body,
 #coupon-btn {
   background-color: brown;
   font-size: 40px;
+}
+
+.totalcart {
+  font-size: 50px;
+  display: flex;
+  justify-content: center;
+  background-color: lightpink;
+}
+
+.discountedtotal {
+  color: white;
+  width: 100%;
+  background-color: darkslateblue;
+  font-size: 50px;
+  display: flex;
+  justify-content: center;
 }

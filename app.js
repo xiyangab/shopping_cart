@@ -28,7 +28,7 @@ const catalog = [
 
 let cart = {};
 let total = 0;
-let discountCode = ["SAVE10", "XIYANGISHANDSOME", "ILOVEXIYANG"];
+let applied = false;
 
 function inject(items) {
   const container = document.querySelector(".container");
@@ -72,6 +72,8 @@ function buttonfunctions() {
       const cart = document.querySelector(".cart-container");
       total += target.price;
       console.log(total);
+      carttotal.textContent = `Total: $${total}`;
+      updatetotals();
 
       const existingItem = [...cart.querySelectorAll(".information")].find((row) => row.dataset.name === target.name);
       let t = target.price * target.count;
@@ -92,8 +94,6 @@ function buttonfunctions() {
           `,
         );
       }
-      let carttotal = document.querySelector(".total");
-      carttotal.textContent = `Total: $${total}`;
     }),
   );
 }
@@ -118,10 +118,35 @@ function attachFilterListeners() {
 
 attachFilterListeners();
 
+let discountCode = ["XIYANGISHANDSOME", "ILOVEXIYANG"];
+
 document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
   //console.log("submitted form");
   let x = document.querySelector("#coupon");
   //console.log(x.value);
-  x.value = "";
+  if (discountCode.includes(x.value)) {
+    applied = true;
+    x.value = "";
+  } else {
+    x.value = "";
+  }
+  updatetotals();
 });
+
+let carttotal = document.querySelector(".totalcart");
+
+let discounted = document.querySelector(".discountedtotal");
+
+function updatetotals() {
+  let discountapplied = total * 0.9;
+  carttotal.textContent = `Total: $${total}`;
+
+  if (applied) {
+    discounted.textContent = `Discounted Total: $${discountapplied}`;
+  } else {
+    discounted.textContent = `Discount Not Applied`;
+  }
+}
+
+updatetotals();

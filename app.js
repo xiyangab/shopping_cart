@@ -42,9 +42,9 @@ function inject(items) {
           <h2 class="name">${item.name}</h2>
           <p class="category">Category: ${item.category}</p>
           <p class="price">Price: $${item.price}</p>
-          <p class="stock">Stock: ${item.stock}</p>
+          <p class="stock">${item.stock > 0 ? `Stock: ${item.stock}` : "no more"}</p>
           <img class="image" src="${item.image}" alt="">
-          <button class="btn">Add to Cart</button>
+          <button class="btn" ${item.stock <= 0 ? "disabled" : ""}>Add to Cart</button>
         </div>
       `,
     );
@@ -63,16 +63,21 @@ function buttonfunctions() {
       const heading = parentDiv.querySelector("h2");
       const name = heading.textContent;
       const target = catalog.find((item) => item.name === name);
+      if (target.stock <= 0) {
+        return;
+      }
 
       target.stock -= 1;
 
       const card = event.target.closest(".card");
       const cardstock = card.querySelector(".stock");
+      const addbutton = card.querySelector(".btn");
 
       if (target.stock > 0) {
         cardstock.textContent = `Stock: ${target.stock}`;
       } else {
         cardstock.textContent = `no more`;
+        addbutton.disabled = true;
       }
 
       target.count++;
@@ -92,14 +97,13 @@ function buttonfunctions() {
 
       const existingItem = [...cart.querySelectorAll(".information")].find((row) => row.dataset.name === target.name);
       let t = target.price * target.count;
-      if (existingItem && target.stock >= 0) {
+      if (existingItem) {
         existingItem.querySelector(".quantity").textContent = `${target.name} X ${target.count}`;
         existingItem.querySelector(".total").textContent = `Total: $${t}`;
       } else {
-        if (target.stock >= 0) {
-          cart.insertAdjacentHTML(
-            "beforeend",
-            `
+        cart.insertAdjacentHTML(
+          "beforeend",
+          `
           <div class="information" data-name="${target.name}">
             <p class="quantity">${target.name} X ${target.count}</p>
             <p class="price">Individual Price: $${target.price}</p>
@@ -107,8 +111,7 @@ function buttonfunctions() {
             <button class="remove">Remove</button>
           </div>
           `,
-          );
-        }
+        );
       }
     }),
   );
@@ -134,7 +137,7 @@ function attachFilterListeners() {
 
 attachFilterListeners();
 
-let discountCode = ["XIYANGISHANDSOME", "ILOVEXIYANG"];
+let discountCode = ["XIYANGISHANDSOME", "ILOVEXIYANG", "SEXYHUANG"];
 
 document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
@@ -144,6 +147,8 @@ document.querySelector("form").addEventListener("submit", function (event) {
   if (discountCode.includes(x.value)) {
     applied = true;
     x.value = "";
+  } else if (!discountCode.includes(x.value)) {
+    x.value = "invalid code";
   } else {
     x.value = "";
   }
@@ -167,4 +172,36 @@ function updatetotals() {
 
 updatetotals();
 
-function removebtn() {}
+const cartContainer = document.querySelector(".cart-container");
+
+cartContainer.addEventListener("click", (event) => {
+  const removeButton = event.target.closest(".remove");
+  if (!removeButton) {
+    return;
+  }
+
+  const row = removeButton.closest(".information");
+  const item = catalog.find((product) => product.name === row.dataset.name);
+  if (!item || item.count <= 0) {
+    return;
+  }
+
+  item.count -= 1;
+  item.stock += 1;
+  total -= item.price;
+
+  if (item.count === 0) {
+    row.remove();
+  } else {
+    row.querySelector(".quantity").textContent = `${item.name} X ${item.count}`;
+    row.querySelector(".total").textContent = `Total: $${item.price * item.count}`;
+  }
+
+  const card = [...document.querySelectorAll(".card")].find((productCard) => productCard.querySelector(".name").textContent === item.name);
+  if (card) {
+    card.querySelector(".stock").textContent = `Stock: ${item.stock}`;
+    card.querySelector(".btn").disabled = false;
+  }
+
+  updatetotals();
+});
